@@ -1,0 +1,9 @@
+node_modules
+src
+tools
+ui-untuk-berpindah
+_arsip-lama
+.taste-skill
+tsconfig.json
+package-lock.json
+README.md
