@@ -5,7 +5,7 @@
 window.MENISCUS_ROUTES = [
   {
     id: "home",
-    href: "index.html",
+    href: "./",
     label: "Biodata",
     title: "Biodata",
     sub: "Siapa saya, singkatnya.",
@@ -17,7 +17,7 @@ window.MENISCUS_ROUTES = [
   },
   {
     id: "pendidikan",
-    href: "pendidikan.html",
+    href: "pendidikan",
     label: "Pendidikan",
     title: "Pendidikan",
     sub: "ITB dan perjalanan sebelumnya.",
@@ -29,7 +29,7 @@ window.MENISCUS_ROUTES = [
   },
   {
     id: "organisasi",
-    href: "organisasi.html",
+    href: "organisasi",
     label: "Organisasi",
     title: "Organisasi",
     sub: "Kepanitiaan, asisten, komunitas.",
@@ -41,7 +41,7 @@ window.MENISCUS_ROUTES = [
   },
   {
     id: "skill",
-    href: "skill.html",
+    href: "skill",
     label: "Skill",
     title: "Skill",
     sub: "Frontend, backend, dan desain.",
@@ -53,7 +53,7 @@ window.MENISCUS_ROUTES = [
   },
   {
     id: "proyek",
-    href: "proyek.html",
+    href: "proyek",
     label: "Proyek",
     title: "Proyek",
     sub: "Hal-hal yang sudah saya bangun.",
@@ -65,25 +65,25 @@ window.MENISCUS_ROUTES = [
   },
   {
     id: "kontak",
-    href: "kontak.html",
+    href: "kontak",
     label: "Kontak",
     title: "Kontak",
     sub: "Mari ngobrol dan berkolaborasi.",
     label_en: "Contact",
     title_en: "Contact",
     sub_en: "Let's talk and collaborate.",
-    acc: "#b98bff",
+    acc: "#5cbcff",
     icon: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'
   },
   {
     id: "musik",
-    href: "musik.html",
+    href: "musik",
     label: "Musik",
     title: "Musik",
-    sub: "Selera musik saya — masih uji coba.",
+    sub: "Lagu yang menemani saya ngoding.",
     label_en: "Music",
     title_en: "Music",
-    sub_en: "My music taste — still testing.",
+    sub_en: "Songs that keep me company while coding.",
     acc: "#f5c542",
     badge: "Ongoing",
     inDock: false,
