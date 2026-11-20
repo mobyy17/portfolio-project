@@ -11,7 +11,8 @@ function menacing() {
     const aura = document.createElement("div");
     aura.className = "menacing";
     aura.setAttribute("aria-hidden", "true");
-    aura.innerHTML = Array.from({ length: 4 }, (_, i) => `<span style="--i:${i}">ゴ</span>`).join("");
+    // glyph ゴ digambar lewat CSS (::before), jadi ornamen ini bukan teks halaman
+    aura.innerHTML = Array.from({ length: 4 }, (_, i) => `<span style="--i:${i}"></span>`).join("");
     host.append(aura);
     if (reduce)
         return;

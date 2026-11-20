@@ -9,17 +9,17 @@ export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 const external = url => /^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
 
 /* ---------- pintu ke halaman lain ---------- */
-export function door(route, num, summary) {
+export function door(route, summary) {
   return `
-    <a class="card door" href="${esc(route.href)}" data-tilt="5" style="--acc:${route.acc}">
-      <div class="door__top">
-        <span class="door__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${route.icon}</svg></span>
-        ${route.badge ? `<span class="pill pill--acc door__badge">${esc(route.badge)}</span>` : `<span class="door__num">${String(num).padStart(2, "0")}</span>`}
-      </div>
+    <li><a class="door" href="${esc(route.href)}" style="--acc:${route.acc}">
       <h3 class="door__title">${esc(route.title)}</h3>
-      <p class="door__desc">${esc(route.sub)}</p>
-      <div class="door__meta"><span>${esc(summary || t("door.open"))}</span>${icon.arrow}</div>
-    </a>`;
+      <span class="door__text">
+        <span class="door__desc">${esc(route.sub)}</span>
+        <span class="door__meta">${esc(summary || t("door.open"))}</span>
+        ${route.badge ? `<span class="pill pill--acc door__badge">${esc(route.badge)}</span>` : ""}
+      </span>
+      <span class="door__go" aria-hidden="true">${icon.arrow}</span>
+    </a></li>`;
 }
 
 /* ---------- pendidikan ---------- */
@@ -95,39 +95,24 @@ export function chip(s) {
   return `<span class="chip" data-magnetic="0.25"${note}>${logo}<span>${esc(s.nama)}</span></span>`;
 }
 
-const GROUP_ICON = { frontend: icon.monitor, backend: icon.server, design: icon.pen, language: icon.code };
-
 export function skillGroup(group, variant = "") {
   return `
     <section class="card skill-group ${variant}" data-tilt="2" aria-labelledby="sg-${esc(group.id)}">
       <div class="skill-group__head">
-        <span class="skill-group__icon">${GROUP_ICON[group.icon] || icon.code}</span>
-        <div>
-          <h2 class="skill-group__title" id="sg-${esc(group.id)}">${esc(group.kategori)} <span class="pill">${group.items.length}</span></h2>
-          ${group.deskripsi ? `<p class="skill-group__desc">${esc(group.deskripsi)}</p>` : ""}
-        </div>
+        <h2 class="skill-group__title" id="sg-${esc(group.id)}">${esc(group.kategori)} <span class="pill">${group.items.length}</span></h2>
+        ${group.deskripsi ? `<p class="skill-group__desc">${esc(group.deskripsi)}</p>` : ""}
       </div>
       <div class="chips">${group.items.map(chip).join("")}</div>
     </section>`;
 }
 
 /* ---------- proyek ---------- */
-// pola grid dekoratif — diturunkan dari judul supaya tiap proyek punya pola sendiri
-function pattern(seed) {
-  let h = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  return Array.from({ length: 21 }, () => {
-    h = (h * 1103515245 + 12345) >>> 0;
-    return `<span class="${(h >>> 16) % 4 === 0 ? "on" : ""}"></span>`;
-  }).join("");
-}
-
-export function projectCard(p, i) {
+export function projectCard(p) {
   return `
     <article class="card project" data-tilt="4">
-      <div class="project__visual" aria-hidden="true"><div class="project__grid">${pattern(p.judul)}</div></div>
       <div class="project__head">
         <h2 class="project__title">${esc(p.judul)}</h2>
-        <span class="pill pill--acc">${esc(p.tanggal || String(i + 1).padStart(2, "0"))}</span>
+        ${p.tanggal ? `<span class="pill pill--acc">${esc(p.tanggal)}</span>` : ""}
       </div>
       <p class="project__desc">${esc(p.deskripsi)}</p>
       ${Array.isArray(p.tools) ? `<div class="project__tags">${p.tools.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>` : ""}
@@ -145,7 +130,7 @@ export function contactCard(k) {
   return `
     <a class="card contact-card" href="${esc(k.url)}"${external(k.url)}${isMail ? " data-hire" : ""} data-tilt="6">
       <span class="contact-card__icon ci-${esc(k.icon)}">${socialIcon(k.icon)}</span>
-      <div>
+      <div class="contact-card__body">
         <div class="contact-card__platform">${isMail ? t("contact.email") : esc(k.platform)}</div>
         <div class="contact-card__label">${esc(k.label).replace("@", "<wbr>@")}</div>
       </div>

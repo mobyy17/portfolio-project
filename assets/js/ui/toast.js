@@ -18,7 +18,7 @@ export function toast(message) {
 export async function copyText(text, label = "Tersalin") {
   try {
     await navigator.clipboard.writeText(text);
-    toast(`${label} ✓`);
+    toast(label);
   } catch {
     toast(t("copy.fail"));
   }

@@ -18,23 +18,7 @@ export function initScrollFx(pageTitle: string) {
     );
   }
 
-  // 2) kata raksasa bergaris tepi di belakang konten, bergeser horizontal sepanjang halaman
-  const word = document.createElement("div");
-  word.className = "scroll-word";
-  word.setAttribute("aria-hidden", "true");
-  word.textContent = pageTitle;
-  page.prepend(word);
-  scroll(animate(word, { x: ["8%", "-38%"] }, { ease: "linear" }));
-
-  // 3) garis di bawah label section tergambar saat masuk layar
-  document.querySelectorAll<HTMLElement>(".section-label").forEach(label => {
-    scroll((p: number) => label.style.setProperty("--line-p", p.toFixed(3)), {
-      target: label,
-      offset: ["start end", "start 60%"],
-    });
-  });
-
-  // 4) kecepatan scroll diteruskan ke pita logo Skill (ikut terdorong saat halaman di-scroll)
+  // 2) kecepatan scroll diteruskan ke pita logo Skill (ikut terdorong saat halaman di-scroll)
   if (document.querySelector(".marquee")) {
     scroll((_progress: number, info: { y: { velocity: number } }) => {
       document.dispatchEvent(new CustomEvent("fx:velocity", { detail: info.y.velocity }));

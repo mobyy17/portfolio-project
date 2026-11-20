@@ -30,7 +30,6 @@ function build(to) {
     <div class="hire__scrim" data-close></div>
     <form class="hire__panel" novalidate>
       <button class="hire__close" type="button" aria-label="${t("hire.close")}" data-close>${svg.close}</button>
-      <span class="hire__eyebrow" data-in>${t("hire.cta")}</span>
       <h2 class="hire__title" id="hire-title" data-in>${t("hire.title")}</h2>
       <div data-in>${field("name", t("hire.name"), '<input id="hire-name" name="name" type="text" autocomplete="name" required aria-describedby="hire-name-err">')}</div>
       <div data-in>${field("email", t("hire.email"), '<input id="hire-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="hire-email-err">')}</div>

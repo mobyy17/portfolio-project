@@ -6,8 +6,18 @@
    ========================================================== */
 :root {
   --font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-  --font-jp: "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+  --font-jp: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+
+  /* skala huruf: cukup enam ukuran untuk seluruh situs */
+  --fs-small: .875rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.25rem;
+  --fs-h3: 1.5rem;
+  --fs-h2: clamp(1.75rem, 3.2vw, 2.5rem);
+  --fs-display: clamp(3rem, 9vw, 7rem);
+
+  /* jarak antar section */
+  --section-gap: clamp(96px, 12vw, 176px);
 
   --radius-lg: 24px;
   --radius: 16px;
@@ -29,10 +39,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0f0c16;
-  --bg-hero: radial-gradient(120% 70% at 50% 0%, #2c2045 0%, #1a1526 45%, #0f0c16 100%);
   --surface: #17131f;
   --surface-2: #1f1a2a;
-  --surface-glass: rgba(23, 19, 31, .86);
   --line: rgba(255, 255, 255, .08);
   --line-strong: rgba(255, 255, 255, .16);
   --ink: #f1eef7;
@@ -41,7 +49,6 @@
   --acc-ink: var(--acc);
   --gold-ink: var(--gold);
   --shadow: 0 24px 60px rgba(0, 0, 0, .45);
-  --shadow-sm: 0 10px 24px rgba(0, 0, 0, .3);
   --noise-opacity: .05;
   --menacing-opacity: .14;
 
@@ -62,10 +69,8 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f6f4fa;
-  --bg-hero: radial-gradient(120% 70% at 50% 0%, #ffffff 0%, #f0ecf7 55%, #f6f4fa 100%);
-  --surface: #ffffff;
-  --surface-2: #f1eef7;
-  --surface-glass: rgba(255, 255, 255, .88);
+  --surface: #ece8f3;
+  --surface-2: #e2ddeb;
   --line: rgba(22, 18, 28, .08);
   --line-strong: rgba(22, 18, 28, .16);
   --ink: #16121c;
@@ -75,7 +80,6 @@
   --acc-ink: color-mix(in srgb, var(--acc) 40%, #16121c);
   --gold-ink: #6e5205;
   --shadow: 0 24px 60px rgba(40, 28, 70, .12);
-  --shadow-sm: 0 10px 24px rgba(40, 28, 70, .08);
   --noise-opacity: .03;
   --menacing-opacity: .10;
 
