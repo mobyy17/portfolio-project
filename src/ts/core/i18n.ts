@@ -51,7 +51,7 @@ const STRINGS = {
   "head.kontak.lead": { id: "Instagram, GitHub, LinkedIn, atau email.", en: "Instagram, GitHub, LinkedIn, or email." },
   "head.musik.eyebrow": { id: "Selera musik · ongoing", en: "Music taste · ongoing" },
   "head.musik.title": { id: "Musik", en: "Music" },
-  "head.musik.lead": { id: "Lagu dan artis yang menemani saya ngoding. Halaman ini masih uji coba.", en: "Songs and artists that keep me company while coding. This page is still a work in progress." },
+  "head.musik.lead": { id: "Lagu yang menemani saya ngoding. Halaman ini masih dikerjakan.", en: "Songs that keep me company while coding. This page is still in progress." },
 
   // biodata
   "home.status": { id: "Terbuka untuk kolaborasi & peluang", en: "Open for collaborations & opportunities" },
@@ -82,7 +82,7 @@ const STRINGS = {
   "sum.skill": { id: "{n} teknologi · {c} kategori", en: "{n} technologies · {c} categories" },
   "sum.proyek": { id: "{n} proyek", en: "{n} projects" },
   "sum.kontak": { id: "{n} kanal", en: "{n} channels" },
-  "sum.musik": { id: "Sedang dibangun · uji coba", en: "Under construction · testing" },
+  "sum.musik": { id: "{n} lagu · masih dikerjakan", en: "{n} songs · still in progress" },
 
   // foto
   "photo.hint": { id: "Geser foto", en: "Swipe photo" },
@@ -142,22 +142,13 @@ const STRINGS = {
   "tbc.aria": { id: "Lanjut ke halaman berikutnya: {title}", en: "Continue to the next page: {title}" },
 
   // musik
-  "music.ongoing": { id: "Halaman ini masih dalam pengembangan dan uji coba.", en: "This page is still under development and testing." },
-  "music.player": { id: "Pemutar", en: "Player" },
-  "music.vinyl": { id: "Piringan hitam. Seret memutar dengan mouse.", en: "Vinyl record. Drag to spin it with the mouse." },
-  "music.now": { id: "Sedang diputar", en: "Now playing" },
-  "music.none": { id: "Belum ada lagu", en: "No songs yet" },
-  "music.none.sub": { id: "Tambahkan lagu favorit di data/portfolio.json", en: "Add favorite songs in data/portfolio.json" },
-  "music.prev": { id: "Lagu sebelumnya", en: "Previous song" },
-  "music.next": { id: "Lagu berikutnya", en: "Next song" },
-  "music.pause": { id: "Jeda putaran", en: "Pause" },
-  "music.play": { id: "Putar", en: "Play" },
-  "music.hint": { id: "Seret piringannya untuk “scratch”. Belum ada audio, ini masih uji coba.", en: "Drag the record to “scratch” it. No audio yet — still testing." },
-  "music.genres": { id: "Genre favorit", en: "Favorite genres" },
-  "music.artists": { id: "Artis yang sering diputar", en: "Most played artists" },
-  "music.playlist": { id: "Playlist", en: "Playlist" },
-  "music.slot": { id: "Slot kosong", en: "Empty slot" },
-  "music.slot.fill": { id: "isi di", en: "fill in" },
+  "music.player": { id: "Pemutar musik", en: "Music player" },
+  "music.vinyl": { id: "Piringan hitam bersampul {title}. Seret atau tekan panah kiri/kanan untuk memutarnya.", en: "Vinyl record with the {title} cover. Drag it or press the left/right arrows to spin it." },
+  "music.list": { id: "Daftar lagu", en: "Songs" },
+  "music.pick": { id: "Putar {title} dari {artist}", en: "Play {title} by {artist}" },
+  "music.open": { id: "Buka di Spotify", en: "Open in Spotify" },
+  "music.cover": { id: "Sampul {album}", en: "{album} cover" },
+  "music.none": { id: "Belum ada lagu di daftar.", en: "No songs on the list yet." },
 } satisfies Record<string, { id: string; en: string }>;
 
 export type StringKey = keyof typeof STRINGS;

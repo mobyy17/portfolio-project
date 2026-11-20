@@ -427,11 +427,28 @@
   ],
   "musik": {
     "status": "ongoing",
-    "catatan": "Halaman ini masih dalam pengembangan dan uji coba. Isi genre, artis, lagu, dan playlist di data/portfolio.json → musik.",
-    "catatan_en": "This page is still under development and testing. Fill in genres, artists, songs, and the playlist in data/portfolio.json → musik.",
+    "catatan": "Halaman ini masih dikerjakan. Untuk sekarang isinya dua lagu dulu.",
+    "catatan_en": "This page is still in progress. For now it holds two songs.",
     "spotify_embed": "",
     "genre": [],
     "artis": [],
-    "lagu": []
+    "lagu": [
+      {
+        "judul": "Hannah Montana",
+        "artis": "Rex Orange County",
+        "album": "Dream Fatigue",
+        "tahun": "2026",
+        "spotify": "01IGRCAMEZdlmkwly9Fqt6",
+        "sampul": "assets/images/musik/hannah-montana.webp"
+      },
+      {
+        "judul": "What If I Call (Merry Christmas, i miss you)",
+        "artis": "Alex Crichton",
+        "album": "Single",
+        "tahun": "2024",
+        "spotify": "0XYALktGbnHJ1TdW0Oz5KN",
+        "sampul": "assets/images/musik/what-if-i-call.webp"
+      }
+    ]
   }
 }

@@ -1,115 +1,125 @@
-// Halaman 07 — Musik (ONGOING). Sengaja berdiri sendiri & defensif:
-// kalau datanya kosong atau belum lengkap, halaman tetap tampil dengan slot placeholder.
-import { animate, stagger } from "motion";
+// Halaman Musik (ONGOING). Piringan hitam memakai sampul album lagu yang dipilih,
+// suaranya dari pemutar resmi Spotify (iFrame API). Piringan berputar saat lagu benar-benar diputar.
+import { animate } from "motion";
 import { t } from "../core/i18n.js";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const icon = {
-    play: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
-    prev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 9 12l10 7zM5 5v14"/></svg>',
-    next: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 10 7-10 7zM19 5v14"/></svg>',
-    wrench: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>',
-};
-const slot = (what, path) => `<div class="slot"><b>${t("music.slot")}</b><span>${what}: ${t("music.slot.fill")} <code>data/portfolio.json</code> → <code>${path}</code></span></div>`;
-// hanya izinkan embed resmi Spotify
-const safeEmbed = (url) => (url && /^https:\/\/open\.spotify\.com\/embed\//.test(url) ? url : "");
+// hanya ID track Spotify yang sah (22 karakter base62)
+const trackId = (id) => (id && /^[A-Za-z0-9]{22}$/.test(id) ? id : "");
+const embedSrc = (id) => `https://open.spotify.com/embed/track/${id}`;
+const openUrl = (id) => `https://open.spotify.com/track/${id}`;
+const meta = (l) => [l.artis, l.album, l.tahun].filter(Boolean).map(esc).join(" · ");
 export function render(data, root) {
-    const m = data.musik ?? {};
-    const lagu = (m.lagu ?? []).filter(l => l && l.judul);
-    const artis = (m.artis ?? []).filter(a => a && a.nama);
-    const genre = (m.genre ?? []).filter(Boolean);
-    const embed = safeEmbed(m.spotify_embed);
+    const lagu = (data.musik?.lagu ?? []).filter(l => l && l.judul && trackId(l.spotify));
+    if (!lagu.length) {
+        root.innerHTML = `<p class="notice">${t("music.none")}</p>`;
+        return;
+    }
+    const first = lagu[0];
     root.innerHTML = `
-    <div class="ongoing" data-reveal>
-      <span class="ongoing__tape" aria-hidden="true"></span>
-      <span class="ongoing__body">${icon.wrench}<span><b>Ongoing</b> — ${esc(m.catatan || t("music.ongoing"))}</span></span>
-    </div>
-
-    <section class="music-hero" aria-label="${t("music.player")}">
+    <section class="turntable" aria-label="${t("music.player")}">
       <div class="vinyl-wrap" data-reveal="scale">
-        <div class="vinyl" tabindex="0" role="img" aria-label="${t("music.vinyl")}">
-          <div class="vinyl__label"><img src="assets/icons/logo.svg" alt=""></div>
+        <div class="vinyl" tabindex="0" role="img" aria-label="${esc(t("music.vinyl", { title: first.judul }))}">
+          <img class="vinyl__label" src="${esc(first.sampul)}" alt="" width="640" height="640">
+          <span class="vinyl__hole" aria-hidden="true"></span>
         </div>
         <span class="tonearm" aria-hidden="true"></span>
       </div>
 
-      <div class="card now" data-reveal style="--d:120">
-        <span class="crumb">${t("music.now")}</span>
-        <h2 class="now__title" aria-live="polite">${lagu.length ? esc(lagu[0].judul) : t("music.none")}</h2>
-        <p class="now__artist">${lagu.length ? esc(lagu[0].artis) : t("music.none.sub")}</p>
-        <div class="eq" aria-hidden="true">${Array.from({ length: 18 }, () => "<i></i>").join("")}</div>
-        <div class="now__ctrl">
-          <button class="round-btn" type="button" data-step="-1" aria-label="${t("music.prev")}" ${lagu.length < 2 ? "disabled" : ""}>${icon.prev}</button>
-          <button class="round-btn round-btn--big" type="button" data-toggle aria-label="${t("music.pause")}">${icon.pause}</button>
-          <button class="round-btn" type="button" data-step="1" aria-label="${t("music.next")}" ${lagu.length < 2 ? "disabled" : ""}>${icon.next}</button>
+      <div class="deck">
+        <h2 class="deck__title" data-reveal>${t("music.list")}</h2>
+        <ol class="tracks" data-stagger="80">
+          ${lagu.map((l, i) => `
+            <li>
+              <button class="track" type="button" data-i="${i}" aria-pressed="${i === 0}"
+                      aria-label="${esc(t("music.pick", { title: l.judul, artist: l.artis ?? "" }))}">
+                <img class="track__cover" src="${esc(l.sampul)}" alt="" width="72" height="72" loading="lazy">
+                <span class="track__text">
+                  <span class="track__title">${esc(l.judul)}</span>
+                  <span class="track__meta">${meta(l)}</span>
+                </span>
+              </button>
+            </li>`).join("")}
+        </ol>
+        <div class="player" data-reveal>
+          <div id="spotify-player">
+            <a class="btn" href="${openUrl(trackId(first.spotify))}" target="_blank" rel="noopener noreferrer">${t("music.open")}</a>
+          </div>
         </div>
-        <p class="now__hint">${t("music.hint")}</p>
       </div>
-    </section>
-
-    <h2 class="section-label" data-reveal>${t("music.genres")}</h2>
-    <div class="chips music-genres">${genre.length ? genre.map(g => `<span class="chip">${esc(g)}</span>`).join("") : slot("Genre", "musik.genre")}</div>
-
-    <h2 class="section-label" data-reveal>${t("music.artists")}</h2>
-    <div class="artists" data-stagger="70">
-      ${artis.length
-        ? artis.map((a, i) => `
-          <${a.link ? `a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer"` : "div"} class="card artist" data-tilt="5">
-            <span class="artist__rank">${String(i + 1).padStart(2, "0")}</span>
-            <span class="artist__name">${esc(a.nama)}</span>
-            ${a.genre ? `<span class="pill">${esc(a.genre)}</span>` : ""}
-          </${a.link ? "a" : "div"}>`).join("")
-        : slot("Artis", "musik.artis") + slot("Artis", "musik.artis") + slot("Artis", "musik.artis")}
-    </div>
-
-    <h2 class="section-label" data-reveal>${t("music.playlist")}</h2>
-    ${embed
-        ? `<iframe class="playlist" data-reveal src="${esc(embed)}" height="380" loading="lazy" title="Playlist Spotify"
-           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
-        : slot("Playlist Spotify", "musik.spotify_embed (link embed open.spotify.com/embed/…)")}`;
-    mountPlayer(root, lagu);
+    </section>`;
+    mountTurntable(root, lagu);
 }
-function mountPlayer(root, lagu) {
+function mountTurntable(root, lagu) {
+    const wrap = root.querySelector(".vinyl-wrap");
     const vinyl = root.querySelector(".vinyl");
-    const toggle = root.querySelector("[data-toggle]");
-    const title = root.querySelector(".now__title");
-    const artist = root.querySelector(".now__artist");
-    const bars = [...root.querySelectorAll(".eq i")];
-    let playing = !reduce;
+    const label = root.querySelector(".vinyl__label");
+    const buttons = [...root.querySelectorAll(".track")];
+    const slot = root.querySelector("#spotify-player");
+    let playing = false;
     let angle = 0, speed = 0, idx = 0;
-    const BASE = 1.2; // derajat per frame saat berputar normal
-    /* ---- equalizer (Motion, berulang) ---- */
-    const eqAnims = reduce ? [] : bars.map((b, i) => animate(b, { scaleY: [0.2, 0.4 + Math.random() * 0.6, 0.25, 0.9 * Math.random() + 0.1, 0.2] }, { duration: 1.1 + (i % 5) * 0.17, repeat: Infinity, ease: "easeInOut", delay: i * 0.04 }));
+    const BASE = 1.2; // derajat per frame saat lagu diputar
     function setPlaying(p) {
         playing = p;
-        toggle.innerHTML = p ? icon.pause : icon.play;
-        toggle.setAttribute("aria-label", p ? t("music.pause") : t("music.play"));
-        vinyl.closest(".vinyl-wrap").classList.toggle("is-playing", p);
-        eqAnims.forEach(a => (p ? a.play() : a.pause()));
+        wrap.classList.toggle("is-playing", p);
     }
-    toggle.addEventListener("click", () => setPlaying(!playing));
-    root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", async () => {
-        if (lagu.length < 2)
+    /* ---- pemutar Spotify: iFrame API, dengan cadangan iframe biasa ---- */
+    let controller = null;
+    let fallback = null;
+    function plainIframe(id) {
+        if (!fallback) {
+            fallback = document.createElement("iframe");
+            fallback.title = "Spotify";
+            fallback.height = "152";
+            fallback.loading = "lazy";
+            fallback.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+            slot.replaceChildren(fallback);
+        }
+        fallback.src = embedSrc(id);
+    }
+    const timer = setTimeout(() => { if (!controller)
+        plainIframe(trackId(lagu[idx].spotify)); }, 5000);
+    window.onSpotifyIframeApiReady = api => {
+        if (fallback)
             return;
-        idx = (idx + Number(b.dataset.step) + lagu.length) % lagu.length;
-        speed += Number(b.dataset.step) * 18; // piringan "terlempar" sedikit saat ganti lagu
-        if (!reduce)
-            await animate([title, artist], { opacity: 0, y: -8 }, { duration: 0.15 });
-        title.textContent = lagu[idx].judul;
-        artist.textContent = lagu[idx].artis ?? "";
-        if (!reduce)
-            animate([title, artist], { opacity: [0, 1], y: [8, 0] }, { delay: stagger(0.06), duration: 0.3 });
-    }));
-    /* ---- piringan: berputar + bisa diseret (scratch) dengan inersia ---- */
-    let dragging = false, lastA = 0, lastT = 0;
-    const center = () => {
-        const r = vinyl.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        api.createController(slot, { uri: `spotify:track:${trackId(lagu[0].spotify)}`, width: "100%", height: 152 }, c => {
+            clearTimeout(timer);
+            controller = c;
+            c.addListener("playback_update", e => setPlaying(!e.data.isPaused));
+        });
     };
+    const s = document.createElement("script");
+    s.src = "https://open.spotify.com/embed/iframe-api/v1";
+    s.async = true;
+    s.onerror = () => { clearTimeout(timer); plainIframe(trackId(lagu[idx].spotify)); };
+    document.head.append(s);
+    /* ---- pilih lagu: sampul di piringan & pemutar ikut berganti ---- */
+    buttons.forEach(b => b.addEventListener("click", async () => {
+        const i = Number(b.dataset.i);
+        if (i === idx)
+            return;
+        idx = i;
+        const l = lagu[i];
+        buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        vinyl.setAttribute("aria-label", t("music.vinyl", { title: l.judul }));
+        speed += 24; // piringan "terlempar" sedikit saat ganti lagu
+        if (!reduce)
+            await animate(label, { opacity: 0, scale: 0.9 }, { duration: 0.18 });
+        label.src = l.sampul ?? "";
+        if (!reduce)
+            animate(label, { opacity: [0, 1], scale: [0.9, 1] }, { duration: 0.3 });
+        const id = trackId(l.spotify);
+        if (controller)
+            controller.loadUri(`spotify:track:${id}`);
+        else
+            plainIframe(id);
+        setPlaying(false);
+    }));
+    /* ---- piringan: berputar saat lagu jalan + bisa diseret (scratch) dengan inersia ---- */
+    let dragging = false, lastA = 0, lastT = 0;
     const pointerAngle = (e) => {
-        const c = center();
-        return (Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180) / Math.PI;
+        const r = vinyl.getBoundingClientRect();
+        return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
     };
     vinyl.addEventListener("pointerdown", e => {
         dragging = true;
@@ -149,7 +159,7 @@ function mountPlayer(root, lagu) {
     });
     const frame = () => {
         if (!dragging) {
-            const cruise = playing ? BASE : 0;
+            const cruise = playing && !reduce ? BASE : 0;
             speed += (cruise - speed) * 0.04;
             angle += speed;
         }
@@ -157,6 +167,5 @@ function mountPlayer(root, lagu) {
         if (vinyl.isConnected)
             requestAnimationFrame(frame);
     };
-    setPlaying(playing);
     requestAnimationFrame(frame);
 }

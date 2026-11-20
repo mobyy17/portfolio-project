@@ -43,6 +43,6 @@ export function routeSummaries(data) {
     skill: t("sum.skill", { n: s.skill, c: (data.skill || []).length }),
     proyek: t("sum.proyek", { n: s.proyek }),
     kontak: t("sum.kontak", { n: 4 }), // halaman Kontak: Instagram, GitHub, LinkedIn, Email
-    musik: t("sum.musik"),
+    musik: t("sum.musik", { n: (data.musik?.lagu || []).length }),
   };
 }
