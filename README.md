@@ -43,9 +43,12 @@ Website ini statis: tidak perlu proses build untuk melihatnya. Karena konten dim
 npm run serve        # http://localhost:8000
 ```
 
+Alamat halaman tidak memakai `.html` (mis. `/musik`, `/kontak`). `npm run serve`, `python tools/serve.py`, dan GitHub Pages sama-sama melayani `/musik` dari `musik.html`.
+
 ## Mengubah konten
 
 - **Teks, organisasi, skill, proyek**: edit `data/portfolio.json`. Untuk versi English, isi field `*_en` di sebelah field aslinya (contoh: `deskripsi` dan `deskripsi_en`).
+- **Lagu di halaman Musik**: tambahkan ke `musik.lagu` di `data/portfolio.json` (`judul`, `artis`, `album`, `tahun`, `spotify` = ID track Spotify, `sampul` = gambar di `assets/images/musik/`).
 - **Teks antarmuka**: edit `src/ts/core/i18n.ts`.
 - **Warna dan tema**: edit `assets/css/tokens.css`.
 
