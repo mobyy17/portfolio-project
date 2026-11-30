@@ -28,9 +28,9 @@ PAGES = [
          head=("Kontak", "Mari berkolaborasi",
                "Instagram, GitHub, LinkedIn, atau email.")),
     dict(id="musik", file="musik.html", title="Musik",
-         desc="Selera musik Muhammad Rafiif Ansyadya (halaman uji coba).",
+         desc="Lagu yang menemani Muhammad Rafiif Ansyadya ngoding, lengkap dengan pemutarnya.",
          head=("Selera musik · ongoing", "Musik",
-               "Lagu yang menemani saya ngoding. Halaman ini masih dikerjakan.")),
+               "Dua lagu yang paling sering menemani saya ngoding. Putar langsung di sini.")),
 ]
 
 TEMPLATE = """<!doctype html>
@@ -40,7 +40,7 @@ TEMPLATE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title} · Muhammad Rafiif Ansyadya</title>
   <meta name="description" content="{desc}" />
-  <meta name="theme-color" content="#0f0c16" />
+  <meta name="theme-color" content="#121212" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
   <link rel="apple-touch-icon" href="assets/icons/logo.svg" />
   <script>
@@ -64,9 +64,7 @@ TEMPLATE = """<!doctype html>
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
-  <!-- hanya glyph ゴ untuk aura Bizarre's -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%B4&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css?v={ver}" />
   <link rel="stylesheet" href="assets/css/base.css?v={ver}" />
   <link rel="stylesheet" href="assets/css/components.css?v={ver}" />

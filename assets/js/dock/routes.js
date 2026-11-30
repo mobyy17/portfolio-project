@@ -84,7 +84,7 @@ window.MENISCUS_ROUTES = [
     label_en: "Music",
     title_en: "Music",
     sub_en: "Songs that keep me company while coding.",
-    acc: "#f5c542",
+    acc: "#1ed760",
     badge: "Ongoing",
     inDock: false,
     icon: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'

@@ -1,26 +1,81 @@
 /* ==========================================================
-   MUSIK (ongoing) — hanya dimuat di halaman musik
+   MUSIK — pemutar bergaya Spotify, hanya dimuat di halaman musik.
+   UI tetap akromatik; warnanya datang dari sampul album (--tint)
+   dan hijau aksen halaman (--acc) untuk kontrol putar & status aktif.
    ========================================================== */
 
-.turntable {
+.sp {
+  --tint: #3a5a40;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: clamp(20px, 3.4vw, 40px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
+  gap: clamp(24px, 3vw, 36px);
 }
-@media (max-width: 860px) { .turntable { grid-template-columns: 1fr; } }
+/* gradasi kepala playlist dari warna sampul */
+.sp::before {
+  content: "";
+  position: absolute; inset: 0 0 auto;
+  height: 520px;
+  z-index: -1;
+  background: var(--tint);
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+  transition: background-color .8s ease;
+  pointer-events: none;
+}
+:root[data-theme="light"] .sp::before { opacity: .3; }
 
-/* ---------- piringan hitam: alur digambar sebagai SVG datar, sampul album jadi labelnya ---------- */
-.vinyl-wrap { position: relative; width: min(100%, 520px); aspect-ratio: 1; justify-self: center; }
+/* ---------- kepala: piringan + info playlist ---------- */
+.sp__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: end;
+}
+.sp__info { display: grid; gap: 10px; min-width: 0; }
+.sp__kind { font-size: var(--fs-small); font-weight: 700; }
+.sp__name {
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: .95;
+  padding-bottom: 6px;
+}
+.sp__meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.sp__meta img { width: 24px; height: 24px; border-radius: 50%; }
+.sp__meta b { color: var(--ink); }
+.sp__dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 2px; }
+.sp__actions { display: flex; align-items: center; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .sp__hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .sp__hero .vinyl-wrap { width: min(72vw, 280px); }
+  .sp__info { justify-items: center; }
+  .sp__meta, .sp__actions { justify-content: center; }
+}
+
+/* ---------- piringan hitam: sampul album jadi labelnya ---------- */
+.vinyl-wrap { position: relative; width: 100%; aspect-ratio: 1; justify-self: start; }
 .vinyl {
   position: absolute; inset: 0;
   border-radius: 50%;
-  background: #141018 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23231d2c' stroke-width='.6'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Ccircle cx='100' cy='100' r='84'/%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='76'/%3E%3Ccircle cx='100' cy='100' r='72'/%3E%3Ccircle cx='100' cy='100' r='68'/%3E%3Ccircle cx='100' cy='100' r='64'/%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='56'/%3E%3Ccircle cx='100' cy='100' r='52'/%3E%3C/g%3E%3Cpath d='M100 6a94 94 0 0 1 66 27' fill='none' stroke='%23332b3f' stroke-width='3'/%3E%3C/svg%3E") center / 100% no-repeat;
+  background: #121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23262626' stroke-width='.6'%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Ccircle cx='100' cy='100' r='84'/%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='76'/%3E%3Ccircle cx='100' cy='100' r='72'/%3E%3Ccircle cx='100' cy='100' r='68'/%3E%3Ccircle cx='100' cy='100' r='64'/%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='56'/%3E%3Ccircle cx='100' cy='100' r='52'/%3E%3C/g%3E%3Cpath d='M100 6a94 94 0 0 1 66 27' fill='none' stroke='%23383838' stroke-width='3'/%3E%3C/svg%3E") center / 100% no-repeat;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
   cursor: grab;
   touch-action: none;
   display: grid; place-items: center;
 }
 .vinyl.is-scratching { cursor: grabbing; }
+.vinyl:focus-visible { outline-offset: 6px; border-radius: 50%; }
 .vinyl__label {
   width: 42%; height: 42%;
   border-radius: 50%;
@@ -33,52 +88,217 @@
   width: 3.2%; aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--surface);
 }
 .tonearm {
   position: absolute;
-  right: 2%; top: -3%;
-  width: 12px; height: 50%;
+  right: 0; top: -4%;
+  width: 10px; height: 50%;
   border-radius: 6px;
-  background: #b8b1c6;
+  background: #b3b3b3;
   transform-origin: 50% 6%;
   rotate: 6deg;
   transition: rotate .8s var(--ease-spring);
+  pointer-events: none;
 }
 .tonearm::before {
   content: ""; position: absolute; left: 50%; top: -8px;
-  width: 32px; height: 32px; translate: -50% 0; border-radius: 50%;
-  background: #8f889e;
+  width: 28px; height: 28px; translate: -50% 0; border-radius: 50%;
+  background: #8a8a8a;
 }
 .tonearm::after {
   content: ""; position: absolute; left: 50%; bottom: -12px;
-  width: 22px; height: 30px; translate: -50% 0; border-radius: 4px;
-  background: #2a2433;
+  width: 20px; height: 28px; translate: -50% 0; border-radius: 4px;
+  background: #2a2a2a;
 }
 .vinyl-wrap.is-playing .tonearm { rotate: 24deg; }
 
-/* ---------- daftar lagu + pemutar ---------- */
-.deck { display: grid; gap: 24px; min-width: 0; }
-.deck__title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.03em; }
-.tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.track {
-  width: 100%;
-  display: flex; align-items: center; gap: 18px;
-  padding: 12px;
-  border: 0; border-radius: var(--radius);
+/* ---------- tombol ---------- */
+.sp-play {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--bg);
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.sp-play:hover { transform: scale(1.06); }
+.sp-play:active { transform: scale(.94); }
+.sp-play svg { width: 18px; height: 18px; grid-area: 1 / 1; }
+.sp-play--big { width: 56px; height: 56px; background: #1ed760; color: #000; }
+.sp-play--big:hover { background: #3be477; }
+.sp-play--big svg { width: 24px; height: 24px; }
+.sp-play svg:last-child, .sp.is-playing .sp-play svg:first-child { display: none; }
+.sp.is-playing .sp-play svg:last-child { display: block; }
+
+.sp-icon {
+  position: relative;
+  width: 44px; height: 44px; flex-shrink: 0;
+  border: 0; border-radius: 50%;
+  display: grid; place-items: center;
   background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+}
+.sp-icon:hover { color: var(--ink); transform: scale(1.06); }
+.sp-icon:active { transform: scale(.94); }
+.sp-icon svg { width: 20px; height: 20px; }
+.sp-icon[aria-pressed="true"] { color: var(--acc-ink); }
+.sp-icon[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px;
+  width: 4px; height: 4px; translate: -50% 0; border-radius: 50%;
+  background: currentColor;
+}
+.sp__actions .sp-icon svg { width: 26px; height: 26px; }
+
+/* tingkat volume: gelombang ikon mengikuti */
+.sp-icon .x { display: none; }
+.sp-icon[data-level="0"] .w1, .sp-icon[data-level="0"] .w2, .sp-icon[data-level="1"] .w2 { display: none; }
+.sp-icon[data-level="0"] .x { display: block; }
+
+.sp-open {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  padding: 6px 18px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--fs-small); font-weight: 700;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.sp-open:hover { border-color: var(--ink); transform: scale(1.03); }
+.sp-open .logo-spotify { width: 26px; height: 26px; color: #1ed760; }
+
+/* ---------- daftar lagu ---------- */
+.sp__list { min-width: 0; }
+.sp-tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sp-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.4fr) minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border: 0; border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--fs-small);
   text-align: left;
   cursor: pointer;
-  transition: background-color .2s ease, transform .4s var(--ease-spring);
+  transition: background-color .15s ease;
 }
-.track:hover { background: var(--surface); }
-.track:active { transform: scale(.98); }
-.track[aria-pressed="true"] { background: var(--surface-2); }
-.track__cover { width: 72px; height: 72px; flex-shrink: 0; border-radius: 6px; object-fit: cover; }
-.track__text { display: grid; gap: 4px; min-width: 0; }
-.track__title { font-size: var(--fs-lead); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
-.track__meta { color: var(--muted); font-size: var(--fs-small); }
-.track[aria-pressed="true"] .track__title { color: var(--acc-ink); }
+button.sp-row:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+button.sp-row[aria-current="true"] { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.sp-row--head {
+  min-height: 36px;
+  margin-bottom: 8px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+  font-weight: 600;
+}
+.sp-row--head svg { width: 16px; height: 16px; }
+.sp-row__n { display: grid; place-items: center; font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+.sp-row__n > * { grid-area: 1 / 1; }
+.sp-row__n .hov, .sp-row__n .eq { display: none; }
+.sp-row__n .hov svg { width: 16px; height: 16px; color: var(--ink); }
+button.sp-row:hover .sp-row__n .num { visibility: hidden; }
+button.sp-row:hover .sp-row__n .hov { display: block; }
+.sp-row[aria-current="true"] .num { color: var(--acc-ink); }
+.sp.is-playing .sp-row[aria-current="true"] .num { visibility: hidden; }
+.sp.is-playing .sp-row[aria-current="true"] .eq { display: flex; }
+.sp.is-playing button.sp-row[aria-current="true"]:hover .eq { display: none; }
 
-.player iframe, .player #spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; }
-.player iframe { height: 152px; }
+/* equalizer kecil di lagu yang sedang diputar */
+.eq { align-items: flex-end; gap: 2px; height: 14px; }
+.eq i { width: 3px; height: 100%; border-radius: 1px; background: var(--acc-ink); transform-origin: bottom; animation: eq 1.1s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: -.4s; animation-duration: .9s; }
+.eq i:nth-child(3) { animation-delay: -.7s; animation-duration: 1.3s; }
+.eq i:nth-child(4) { animation-delay: -.2s; animation-duration: 1s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.sp-row__main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sp-row__main img { width: 48px; height: 48px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+.sp-row__text { display: grid; min-width: 0; }
+.sp-row__title {
+  color: var(--ink); font-size: var(--fs-body); font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sp-row[aria-current="true"] .sp-row__title { color: var(--acc-ink); }
+.sp-row__artist, .sp-row__album { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-row__len { justify-self: end; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .sp-row { grid-template-columns: 24px minmax(0, 1fr) 48px; gap: 12px; padding: 8px; }
+  .sp-row__album { display: none; }
+}
+
+/* ---------- bar "sedang diputar" ---------- */
+.sp-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.sp-bar__now { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sp-bar__now img { width: 56px; height: 56px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+.sp-bar__text { display: grid; min-width: 0; }
+.sp-bar__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-bar__artist { font-size: var(--fs-small); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sp-bar__center { display: grid; gap: 2px; justify-items: center; min-width: 0; }
+.sp-bar__controls { display: flex; align-items: center; gap: 12px; }
+.sp-bar__seek { display: flex; align-items: center; gap: 10px; width: 100%; }
+.sp-time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 34px; text-align: center; }
+
+.sp-bar__vol { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.sp-range--vol { max-width: 120px; }
+.sp-bar__error { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .sp-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .sp-bar__center { grid-column: 1 / -1; grid-row: 2; }
+  .sp-bar__vol .sp-range--vol { display: none; }
+}
+
+/* ---------- slider: putih, hijau saat disorot (seperti Spotify) ---------- */
+.sp-range {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sp-range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--fill, var(--ink)) var(--p), color-mix(in srgb, var(--ink) 25%, transparent) var(--p));
+}
+.sp-range::-moz-range-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.sp-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--fill, var(--ink)); }
+.sp-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px; margin-top: -4px;
+  border: 0; border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.sp-range::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--ink); opacity: 0; }
+.sp-range:hover, .sp-range:focus-visible { --fill: var(--acc-ink); }
+.sp-range:hover::-webkit-slider-thumb, .sp-range:focus-visible::-webkit-slider-thumb { opacity: 1; }
+.sp-range:hover::-moz-range-thumb, .sp-range:focus-visible::-moz-range-thumb { opacity: 1; }
+.sp-range:focus-visible { outline-offset: -8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eq i { animation: none; transform: scaleY(.6); }
+  .tonearm, .sp::before { transition: none; }
+}

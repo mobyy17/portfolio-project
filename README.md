@@ -1,11 +1,11 @@
 # Rafiif.portfolio
 
-Portfolio pribadi **Muhammad Rafiif Ansyadya**, mahasiswa Teknik Informatika ITB. Website ini terdiri dari beberapa halaman dengan dock navigasi interaktif "Meniscus", tersedia dalam dua bahasa (ID/EN), dan memakai tema *Bizarre's*.
+Portfolio pribadi **Muhammad Rafiif Ansyadya**, mahasiswa Teknik Informatika ITB. Website ini terdiri dari beberapa halaman dengan dock navigasi interaktif "Meniscus", tersedia dalam dua bahasa (ID/EN), dengan palet netral grafit yang warnanya datang dari aksen tiap halaman.
 
 ## Fitur
 
 - **Dock Meniscus**: navigasi antar halaman berbasis fisika pegas. Bead-nya bisa diseret dengan mouse atau jari, dan bisa dipakai dengan keyboard.
-- **7 halaman**: Biodata, Pendidikan, Organisasi, Skill, Proyek, Kontak, dan Musik (masih *ongoing*).
+- **7 halaman**: Biodata, Pendidikan, Organisasi, Skill, Proyek, Kontak, dan Musik (pemutar bergaya Spotify, masih *ongoing*).
 - **Dua bahasa (ID/EN)**: teks antarmuka diambil dari kamus `i18n`, sedangkan isi konten memakai field `*_en` di data.
 - **Mode tampilan**: Otomatis (mengikuti perangkat), Light, atau Dark.
 - **Form "Hire me?"**: pesan dikirim langsung ke inbox lewat FormSubmit.
@@ -48,7 +48,7 @@ Alamat halaman tidak memakai `.html` (mis. `/musik`, `/kontak`). `npm run serve`
 ## Mengubah konten
 
 - **Teks, organisasi, skill, proyek**: edit `data/portfolio.json`. Untuk versi English, isi field `*_en` di sebelah field aslinya (contoh: `deskripsi` dan `deskripsi_en`).
-- **Lagu di halaman Musik**: tambahkan ke `musik.lagu` di `data/portfolio.json` (`judul`, `artis`, `album`, `tahun`, `spotify` = ID track Spotify, `sampul` = gambar di `assets/images/musik/`).
+- **Lagu di halaman Musik**: taruh file MP3 di `assets/audio/`, lalu tambahkan ke `musik.lagu` di `data/portfolio.json` (`judul`, `artis`, `album`, `tahun`, `audio` = path MP3, `sampul` = gambar di `assets/images/musik/`, `spotify` = ID track untuk tombol "Buka di Spotify"). Lagu diputar penuh oleh pemutar di halaman; warna kepala playlist diambil otomatis dari sampul.
 - **Teks antarmuka**: edit `src/ts/core/i18n.ts`.
 - **Warna dan tema**: edit `assets/css/tokens.css`.
 

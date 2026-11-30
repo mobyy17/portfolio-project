@@ -51,7 +51,7 @@ const STRINGS = {
   "head.kontak.lead": { id: "Instagram, GitHub, LinkedIn, atau email.", en: "Instagram, GitHub, LinkedIn, or email." },
   "head.musik.eyebrow": { id: "Selera musik · ongoing", en: "Music taste · ongoing" },
   "head.musik.title": { id: "Musik", en: "Music" },
-  "head.musik.lead": { id: "Lagu yang menemani saya ngoding. Halaman ini masih dikerjakan.", en: "Songs that keep me company while coding. This page is still in progress." },
+  "head.musik.lead": { id: "Dua lagu yang paling sering menemani saya ngoding. Putar langsung di sini.", en: "The two songs that keep me company most while coding. Play them right here." },
 
   // biodata
   "home.status": { id: "Terbuka untuk kolaborasi & peluang", en: "Open for collaborations & opportunities" },
@@ -138,17 +138,33 @@ const STRINGS = {
   "sent.sub": { id: "Terima kasih{name}! Saya akan membalas ke email kamu secepatnya.", en: "Thank you{name}! I'll reply to your email as soon as I can." },
   "sent.close": { id: "Tutup notifikasi", en: "Close notification" },
 
-  // Bizarre's
-  "tbc.aria": { id: "Lanjut ke halaman berikutnya: {title}", en: "Continue to the next page: {title}" },
 
   // musik
   "music.player": { id: "Pemutar musik", en: "Music player" },
-  "music.vinyl": { id: "Piringan hitam bersampul {title}. Seret atau tekan panah kiri/kanan untuk memutarnya.", en: "Vinyl record with the {title} cover. Drag it or press the left/right arrows to spin it." },
+  "music.vinyl": { id: "Piringan hitam bersampul {title}. Seret untuk menggulung lagu, atau tekan panah kiri/kanan.", en: "Vinyl record with the {title} cover. Drag it to scrub the song, or press the left/right arrows." },
   "music.list": { id: "Daftar lagu", en: "Songs" },
   "music.pick": { id: "Putar {title} dari {artist}", en: "Play {title} by {artist}" },
   "music.open": { id: "Buka di Spotify", en: "Open in Spotify" },
   "music.cover": { id: "Sampul {album}", en: "{album} cover" },
   "music.none": { id: "Belum ada lagu di daftar.", en: "No songs on the list yet." },
+  "music.kind": { id: "Playlist", en: "Playlist" },
+  "music.name": { id: "Teman ngoding", en: "Coding company" },
+  "music.count": { id: "{n} lagu, {time}", en: "{n} songs, {time}" },
+  "music.minsec": { id: "{m} mnt {s} dtk", en: "{m} min {s} sec" },
+  "music.now": { id: "Sedang diputar", en: "Now playing" },
+  "music.title": { id: "Judul", en: "Title" },
+  "music.album": { id: "Album", en: "Album" },
+  "music.length": { id: "Durasi", en: "Length" },
+  "music.play": { id: "Putar", en: "Play" },
+  "music.pause": { id: "Jeda", en: "Pause" },
+  "music.prev": { id: "Lagu sebelumnya", en: "Previous song" },
+  "music.next": { id: "Lagu berikutnya", en: "Next song" },
+  "music.repeat": { id: "Ulangi lagu ini", en: "Repeat this song" },
+  "music.seek": { id: "Posisi lagu", en: "Song position" },
+  "music.volume": { id: "Volume", en: "Volume" },
+  "music.mute": { id: "Bisukan", en: "Mute" },
+  "music.unmute": { id: "Bunyikan", en: "Unmute" },
+  "music.error": { id: "Lagu ini gagal dimuat. Coba buka di Spotify.", en: "This song failed to load. Try opening it in Spotify." },
 } satisfies Record<string, { id: string; en: string }>;
 
 export type StringKey = keyof typeof STRINGS;

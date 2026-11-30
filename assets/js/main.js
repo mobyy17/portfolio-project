@@ -56,7 +56,6 @@ restoreScroll();
 // ---- lapisan efek Motion (opsional) ----
 const word = pageId === "home" ? "RAFIIF" : (route?.title || "").toUpperCase();
 import("./ui/scroll-fx.js").then(m => m.initScrollFx(word)).catch(err => console.warn("Efek scroll dilewati:", err));
-import("./ui/bizarre.js").then(m => m.initBizarre(routes, pageId)).catch(err => console.warn("Tema Bizarre's dilewati:", err));
 
 // tombol "Hire me?" di halaman mana pun
 const hireTriggers = document.querySelectorAll("[data-hire]");

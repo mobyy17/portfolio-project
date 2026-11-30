@@ -3,12 +3,12 @@
    ========================================================== */
 
 /* ---------- tombol Hire me? ---------- */
-.btn--hire { background: color-mix(in srgb, var(--gold) 16%, var(--surface)); }
-.btn--hire:hover { background: color-mix(in srgb, var(--gold) 28%, var(--surface)); }
+.btn--hire { background: var(--surface); }
+.btn--hire:hover { background: var(--surface-2); }
 .hire-dot {
   position: relative;
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--gold);
+  background: var(--acc);
 }
 
 /* ---------- dialog Hire me? ---------- */
@@ -82,7 +82,7 @@ dialog.hire::backdrop { background: transparent; }
 
 .hire__status { font-size: var(--fs-small); padding: 10px 12px; border-radius: 10px; }
 .hire__status:empty { display: none; }
-.hire__status[data-tone="warn"] { background: color-mix(in srgb, var(--gold) 18%, var(--surface)); color: var(--ink); }
+.hire__status[data-tone="warn"] { background: color-mix(in srgb, var(--acc) 18%, var(--surface)); color: var(--ink); }
 .hire__status[data-tone="error"] { background: color-mix(in srgb, #f05a6e 18%, var(--surface)); color: var(--ink); }
 
 .hire__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
@@ -128,7 +128,7 @@ dialog.hire::backdrop { background: transparent; }
   background: var(--acc);
   opacity: 0;
 }
-.sent__burst i:nth-child(3n) { background: var(--gold); border-radius: 50%; }
+.sent__burst i:nth-child(3n) { background: #5cbcff; border-radius: 50%; }
 .sent__burst i:nth-child(4n) { background: #ff4f7b; }
 .sent__text { display: grid; gap: 2px; min-width: 0; }
 .sent__title { font-size: var(--fs-lead); font-weight: 800; letter-spacing: -.02em; }

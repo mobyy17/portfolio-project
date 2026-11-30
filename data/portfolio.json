@@ -439,15 +439,17 @@
         "album": "Dream Fatigue",
         "tahun": "2026",
         "spotify": "01IGRCAMEZdlmkwly9Fqt6",
-        "sampul": "assets/images/musik/hannah-montana.webp"
+        "sampul": "assets/images/musik/hannah-montana.webp",
+        "audio": "assets/audio/hannah-montana.mp3"
       },
       {
-        "judul": "What If I Call (Merry Christmas, i miss you)",
+        "judul": "Merry Christmas, i miss you",
         "artis": "Alex Crichton",
         "album": "Single",
         "tahun": "2024",
         "spotify": "0XYALktGbnHJ1TdW0Oz5KN",
-        "sampul": "assets/images/musik/what-if-i-call.webp"
+        "sampul": "assets/images/musik/what-if-i-call.webp",
+        "audio": "assets/audio/what-if-i-call.mp3"
       }
     ]
   }
