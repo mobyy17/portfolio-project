@@ -83,7 +83,6 @@ TEMPLATE = """<!doctype html>
 </head>
 <body data-page="{id}">
   <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
-  <div class="progress" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar__inner">

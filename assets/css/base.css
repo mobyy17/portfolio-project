@@ -53,16 +53,6 @@ button { font: inherit; color: inherit; }
 }
 .skip-link:focus { top: 12px; }
 
-/* ---------- PROGRESS SCROLL ---------- */
-.progress {
-  position: fixed; left: 0; top: 0; right: 0;
-  height: 3px;
-  z-index: 120;
-  background: var(--acc);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--progress, 0));
-}
-
 /* ---------- TOPBAR ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 100;

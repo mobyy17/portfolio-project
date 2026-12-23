@@ -174,7 +174,6 @@ export function initPointerFx(root = document) {
 /* ---------- atmosfer halaman ---------- */
 export function initAtmosphere() {
   const glow = document.querySelector(".glow");
-  const progress = document.querySelector(".progress");
   const topbar = document.querySelector(".topbar");
 
   // glow mengikuti mouse dengan sedikit lag
@@ -193,12 +192,10 @@ export function initAtmosphere() {
     loop();
   }
 
-  // progress bar, topbar solid, rail timeline — satu handler scroll
+  // topbar solid, rail timeline — satu handler scroll
   let ticking = false;
   const onScroll = () => {
     ticking = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (progress) progress.style.setProperty("--progress", max > 0 ? (scrollY / max).toFixed(4) : 0);
     if (topbar) topbar.style.setProperty("--topbar-solid", scrollY > 8 ? 1 : 0);
     document.querySelectorAll(".timeline").forEach(tl => {
       const r = tl.getBoundingClientRect();
