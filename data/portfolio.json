@@ -481,7 +481,14 @@
         "Zero Dependencies"
       ],
       "link_github": "https://github.com/mobyy17/rusty_farm",
-      "tanggal": "2026"
+      "tanggal": "2026",
+      "media": [
+        {
+          "src": "assets/images/proyek/rusty-farm-demo.webp",
+          "alt": "Contoh sesi bermain Rusty Farm di terminal dari README: peta grid 8x8, perintah talk, harvest, inv, sell, dan quit",
+          "alt_en": "Rusty Farm terminal session example from README: 8x8 grid map, talk, harvest, inv, sell, and quit commands"
+        }
+      ]
     },
     {
       "judul": "Portfolio Pribadi",
