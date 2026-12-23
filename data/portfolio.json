@@ -484,10 +484,10 @@
       "tanggal": "2026"
     },
     {
-      "judul": "Portfolio Interaktif: Meniscus",
-      "judul_en": "Interactive Portfolio: Meniscus",
-      "deskripsi": "Website portfolio multi-halaman ini: dock navigasi Meniscus berbasis fisika pegas yang bisa diseret, animasi dan efek scroll dengan Motion (Framer Motion), dua bahasa (ID/EN), mode tampilan mengikuti perangkat, form kontak yang langsung masuk inbox, serta arsitektur berlapis data → service → UI → halaman.",
-      "deskripsi_en": "This multi-page portfolio site: a draggable, spring-physics Meniscus navigation dock, animations and scroll effects with Motion (Framer Motion), two languages (ID/EN), a display mode that follows the device, a contact form delivered straight to my inbox, and a layered data → service → UI → page architecture.",
+      "judul": "Portfolio Pribadi",
+      "judul_en": "Personal Portfolio",
+      "deskripsi": "Website portfolio multi-halaman ini: dock navigasi berbasis fisika pegas yang bisa diseret, animasi dan efek scroll dengan Motion (Framer Motion), dua bahasa (ID/EN), mode tampilan mengikuti perangkat, form kontak yang langsung masuk inbox, serta arsitektur berlapis data → service → UI → halaman.",
+      "deskripsi_en": "This multi-page portfolio site: a draggable, spring-physics navigation dock, animations and scroll effects with Motion (Framer Motion), two languages (ID/EN), a display mode that follows the device, a contact form delivered straight to my inbox, and a layered data → service → UI → page architecture.",
       "tools": [
         "TypeScript",
         "JavaScript",
@@ -501,7 +501,7 @@
       "tanggal": "2026",
       "media": [
         {
-          "src": "assets/images/proyek/portfolio-meniscus.webp",
+          "src": "assets/images/proyek/portfolio-home.webp",
           "alt": "Tampilan beranda Rafiif.portfolio dengan palet netral dan tumpukan foto interaktif",
           "alt_en": "Rafiif.portfolio homepage with neutral graphite palette and interactive photo stack"
         }
