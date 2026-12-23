@@ -1,10 +1,10 @@
 # Rafiif.portfolio
 
-Portfolio pribadi **Muhammad Rafiif Ansyadya**, mahasiswa Teknik Informatika ITB. Website ini terdiri dari beberapa halaman dengan dock navigasi interaktif "Meniscus", tersedia dalam dua bahasa (ID/EN), dengan palet netral grafit yang warnanya datang dari aksen tiap halaman.
+Portofolio pribadi **Muhammad Rafiif Ansyadya**, mahasiswa Teknik Informatika ITB. Tujuh halaman yang dibuka lewat dock di bagian bawah, bisa diseret karena pakai sistem pegas. Modenya terang atau gelap ngikutin perangkat, bisa dibaca dalam bahasa Indonesia atau Inggris, dan warnanya netral grafit dengan aksen berbeda di tiap halaman.
 
 ## Fitur
 
-- **Dock Meniscus**: navigasi antar halaman berbasis fisika pegas. Bead-nya bisa diseret dengan mouse atau jari, dan bisa dipakai dengan keyboard.
+- **Dock navigasi**: pindah halaman lewat fisika pegas. Bead-nya bisa diseret pakai mouse atau jari, dan bisa dipakai lewat keyboard.
 - **7 halaman**: Biodata, Pendidikan, Organisasi, Skill, Proyek, Kontak, dan Musik (pemutar bergaya Spotify, masih *ongoing*).
 - **Dua bahasa (ID/EN)**: teks antarmuka diambil dari kamus `i18n`, sedangkan isi konten memakai field `*_en` di data.
 - **Mode tampilan**: Otomatis (mengikuti perangkat), Light, atau Dark.

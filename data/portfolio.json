@@ -493,8 +493,8 @@
     {
       "judul": "Portfolio Pribadi",
       "judul_en": "Personal Portfolio",
-      "deskripsi": "Website portfolio multi-halaman ini: dock navigasi berbasis fisika pegas yang bisa diseret, animasi dan efek scroll dengan Motion (Framer Motion), dua bahasa (ID/EN), mode tampilan mengikuti perangkat, form kontak yang langsung masuk inbox, serta arsitektur berlapis data → service → UI → halaman.",
-      "deskripsi_en": "This multi-page portfolio site: a draggable, spring-physics navigation dock, animations and scroll effects with Motion (Framer Motion), two languages (ID/EN), a display mode that follows the device, a contact form delivered straight to my inbox, and a layered data → service → UI → page architecture.",
+      "deskripsi": "Website portofolio saya sendiri. Tujuh halaman yang dibuka lewat dock di bagian bawah, bisa diseret karena pakai sistem pegas. Modenya terang atau gelap ngikutin perangkat, bisa dibaca dalam bahasa Indonesia atau Inggris, dan form kontaknya langsung ngirim pesan ke email saya. Semua isi halaman diambil dari satu file data, jadi gampang diupdate.",
+      "deskripsi_en": "My own portfolio site. Seven pages opened through a draggable dock at the bottom, built with spring physics. Light or dark mode follows your device, it's readable in Indonesian or English, and the contact form sends messages straight to my email. All page content comes from one data file, so it's easy to update.",
       "tools": [
         "TypeScript",
         "JavaScript",
