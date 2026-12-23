@@ -23,6 +23,7 @@ function setupGalleries(root, list) {
     img.src = item.src;
     img.alt = item.alt || list[gIdx].judul;
     shot.classList.toggle("is-contain", item.fit === "contain");
+    shot.classList.toggle("is-contain-dark", item.fit === "contain-dark");
     shot.dataset.idx = String(i);
     shot.setAttribute("aria-label", t("proj.preview.open", { alt: item.alt || list[gIdx].judul }));
     fig.querySelectorAll("[data-thumb]").forEach(btn => {
@@ -63,6 +64,7 @@ function setupGalleries(root, list) {
     lbImg.src = item.src;
     lbImg.alt = item.alt || activeTitle;
     lbImg.classList.toggle("is-contain", item.fit === "contain");
+    lbImg.classList.toggle("is-contain-dark", item.fit === "contain-dark");
     lbCaption.textContent = item.alt || activeTitle;
     const multi = activeGallery.length > 1;
     lbPrev.hidden = !multi;

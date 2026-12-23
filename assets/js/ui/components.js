@@ -106,20 +106,22 @@ export function skillGroup(group, variant = "") {
     </section>`;
 }
 
+const fitClass = fit => fit === "contain" ? " is-contain" : fit === "contain-dark" ? " is-contain-dark" : "";
+
 /* ---------- proyek ---------- */
 export function projectCard(p, index = 0) {
   const media = Array.isArray(p.media) ? p.media.filter(m => m && m.src) : [];
   const first = media[0];
   const mediaBlock = first
     ? `<figure class="project__media" data-gallery="${index}">
-        <button class="project__shot${first.fit === "contain" ? " is-contain" : ""}" type="button" data-open-lightbox data-idx="0"
+        <button class="project__shot${fitClass(first.fit)}" type="button" data-open-lightbox data-idx="0"
                 aria-label="${esc(t("proj.preview.open", { alt: first.alt || p.judul }))}">
           <img src="${esc(first.src)}" alt="${esc(first.alt || p.judul)}" loading="lazy" decoding="async">
         </button>
         ${media.length > 1 ? `
           <div class="project__thumbs" role="group" aria-label="${esc(p.judul)}">
             ${media.map((m, i) => `
-              <button class="project__thumb${m.fit === "contain" ? " is-contain" : ""}" type="button"
+              <button class="project__thumb${fitClass(m.fit)}" type="button"
                       data-thumb="${i}" aria-pressed="${i === 0}"
                       aria-label="${esc(t("proj.preview.pick", { n: i + 1, alt: m.alt || p.judul }))}">
                 <img src="${esc(m.src)}" alt="" loading="lazy" decoding="async">
@@ -139,6 +141,7 @@ export function projectCard(p, index = 0) {
       ${Array.isArray(p.tools) ? `<div class="project__tags">${p.tools.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>` : ""}
       <div class="project__links">
         ${p.link_github ? `<a class="btn" href="${esc(p.link_github)}"${external(p.link_github)} data-magnetic>${socialIcon("github")}Repository</a>` : ""}
+        ${p.link_paper ? `<a class="btn" href="${esc(p.link_paper)}"${external(p.link_paper)} data-magnetic>${t("proj.paper")} ${icon.arrowUpRight}</a>` : ""}
         ${p.link_demo ? `<a class="btn btn--acc" href="${esc(p.link_demo)}"${external(p.link_demo)} data-magnetic>Live demo ${icon.arrowUpRight}</a>` : ""}
       </div>
     </article>`;

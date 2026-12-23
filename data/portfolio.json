@@ -509,8 +509,8 @@
     },
     {
       "judul": "Automated LinkedIn 'Zip' Puzzle Solver",
-      "deskripsi": "Implementasi algoritma State-Space Tree dan Backtracking untuk menyelesaikan permainan puzzle 'Zip' LinkedIn secara otomatis dan efisien.",
-      "deskripsi_en": "An implementation of State-Space Tree and Backtracking algorithms that solves LinkedIn's 'Zip' puzzle automatically and efficiently.",
+      "deskripsi": "Implementasi algoritma State-Space Tree dan Backtracking (DFS dengan waypoint-ordering pruning) untuk menyelesaikan puzzle 'Zip' LinkedIn secara otomatis sebagai makalah IF1220 Matematika Diskrit ITB. Diuji pada tiga kasus: grid 4x4 (16 state, 0,032 ms), grid 5x5 (25 state, 0,032 ms), dan grid 6x6 tanpa solusi (5.218.194 state, 3.732,915 ms).",
+      "deskripsi_en": "An implementation of State-Space Tree and Backtracking (DFS with waypoint-ordering pruning) to solve LinkedIn's 'Zip' puzzle automatically for the IF1220 Discrete Mathematics paper at ITB. Evaluated across three test cases: a 4x4 grid (16 states, 0.032 ms), a 5x5 grid (25 states, 0.032 ms), and an infeasible 6x6 grid (5,218,194 states, 3,732.915 ms).",
       "tools": [
         "Python",
         "Algorithms",
@@ -518,7 +518,34 @@
         "Backtracking"
       ],
       "link_github": "https://github.com/mobyy17/Makalah-Matematika-Diskrit",
-      "tanggal": "2026"
+      "link_paper": "https://informatika.stei.itb.ac.id/~rinaldi.munir/Matdis/2025-2026/Makalah2026/13525037_Muhammad%20Rafiif%20Ansyadya_Implementing%20State-Space%20Trees%20and%20Backtracking%20Algorithms%20for%20an%20Automated%20LinkedIn%20_Zip_%20Puzzle%20Solver.pdf",
+      "tanggal": "2026",
+      "media": [
+        {
+          "src": "assets/images/proyek/zip-5x5.webp",
+          "alt": "Hasil pengujian grid 5x5 dengan 4 waypoint: 25 state dieksplorasi dalam 0,032 ms",
+          "alt_en": "5x5 grid test result with 4 waypoints: 25 states explored in 0.032 ms",
+          "fit": "contain-dark"
+        },
+        {
+          "src": "assets/images/proyek/zip-4x4.webp",
+          "alt": "Hasil pengujian grid 4x4 dengan 3 waypoint: 16 state dieksplorasi dalam 0,032 ms",
+          "alt_en": "4x4 grid test result with 3 waypoints: 16 states explored in 0.032 ms",
+          "fit": "contain-dark"
+        },
+        {
+          "src": "assets/images/proyek/zip-6x6.webp",
+          "alt": "Hasil pengujian grid 6x6 infeasible dengan 5 waypoint: 5.218.194 state dalam 3.732,915 ms",
+          "alt_en": "Infeasible 6x6 grid test result with 5 waypoints: 5,218,194 states in 3,732.915 ms",
+          "fit": "contain-dark"
+        },
+        {
+          "src": "assets/images/proyek/zip-path-5x5.webp",
+          "alt": "Urutan jalur Hamiltonian 25 langkah untuk konfigurasi grid 5x5",
+          "alt_en": "25-step Hamiltonian path sequence for the 5x5 grid configuration",
+          "fit": "contain-dark"
+        }
+      ]
     }
   ],
   "musik": {

@@ -104,6 +104,7 @@ const STRINGS = {
   "org.count": { id: "{n} pengalaman", en: "{n} experiences" },
 
   // proyek
+  "proj.paper": { id: "Makalah", en: "Paper" },
   "proj.more.title": { id: "Proyek lainnya sedang dibangun", en: "More projects in progress" },
   "proj.more.desc": { id: "Repositori, eksperimen, dan tugas besar terbaru ada di GitHub.", en: "Latest repositories, experiments, and coursework are on GitHub." },
   "proj.preview.open": { id: "Buka gambar ukuran penuh: {alt}", en: "Open full-size image: {alt}" },
