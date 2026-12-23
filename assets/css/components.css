@@ -459,8 +459,40 @@
 /* ==========================================================
    PROYEK
    ========================================================== */
-.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; }
-.project { display: flex; flex-direction: column; gap: 16px; min-height: 280px; overflow: hidden; }
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 20px; align-items: start; }
+.project { display: flex; flex-direction: column; gap: 16px; min-height: 240px; overflow: hidden; }
+.project__media { margin: 0; display: grid; gap: 10px; }
+.project__shot {
+  position: relative;
+  display: block; width: 100%; padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0d0d0d;
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+  transition: border-color .25s ease, transform .4s var(--ease-out);
+}
+.project__shot:hover, .project__shot:focus-visible { border-color: color-mix(in srgb, var(--acc) 55%, var(--line-strong)); }
+.project__shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s var(--ease-out); }
+.project__shot:hover img { transform: scale(1.025); }
+.project__shot.is-contain { background: #ffffff; padding: 12px; }
+.project__shot.is-contain img { object-fit: contain; }
+.project__thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.project__thumb {
+  width: 68px; height: 46px; padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0d0d0d;
+  cursor: pointer;
+  opacity: .68;
+  transition: opacity .2s ease, border-color .2s ease, transform .3s var(--ease-spring);
+}
+.project__thumb:hover, .project__thumb:focus-visible { opacity: 1; transform: translateY(-1px); }
+.project__thumb[aria-pressed="true"] { opacity: 1; border-color: var(--acc); }
+.project__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project__thumb.is-contain { background: #ffffff; padding: 3px; }
+.project__thumb.is-contain img { object-fit: contain; }
 .project__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .project__title { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .project__desc { color: var(--ink); }
@@ -472,6 +504,35 @@
   text-decoration: none;
   background: var(--surface-2);
 }
+
+/* lightbox ukuran penuh untuk cuplikan proyek */
+.lightbox {
+  width: min(94vw, 1080px);
+  max-height: 92vh;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  margin: auto;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
+.lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.lightbox__caption { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); }
+.lightbox__actions { display: flex; gap: 8px; flex-shrink: 0; }
+.lightbox__actions .round-btn { font-size: 1.25rem; line-height: 1; background: var(--surface-2); }
+.lightbox__actions .round-btn[hidden] { display: none; }
+.lightbox__frame {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0d0d0d;
+  display: grid; place-items: center;
+  max-height: calc(92vh - 108px);
+}
+.lightbox__frame img { max-width: 100%; max-height: calc(92vh - 108px); width: auto; height: auto; display: block; object-fit: contain; }
+.lightbox__frame img.is-contain { background: #ffffff; padding: 16px; border-radius: var(--radius); }
 
 /* ==========================================================
    KONTAK

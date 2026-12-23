@@ -397,8 +397,95 @@
   ],
   "proyek": [
     {
-      "judul": "Portfolio Interaktif — Meniscus",
-      "judul_en": "Interactive Portfolio — Meniscus",
+      "judul": "OSjur: Kernel x86 32-bit",
+      "judul_en": "OSjur: 32-bit x86 Kernel",
+      "deskripsi": "Kernel x86 32-bit protected mode buatan tim untuk Tugas Besar IF2130 Sistem Operasi ITB 2026: higher-half paging, EXT2 filesystem di atas ATA PIO, round-robin scheduler (PIT 1000 Hz), dan shell ring 3 lewat 26 syscall. Kontribusi saya: driver keyboard, layer direktori & read EXT2, shell REPL & pipeline (ls, cat, cp), command exec/ps/kill, aplikasi hello & clock, serta bonus history, Tab autocomplete, dan eksekusi shell script.",
+      "deskripsi_en": "A team-built 32-bit protected-mode x86 kernel for IF2130 Operating Systems (ITB 2026): higher-half paging, EXT2 filesystem over ATA PIO, round-robin scheduler (1000 Hz PIT), and a ring-3 shell via 26 syscalls. My contributions: keyboard driver, EXT2 directory & read layer, shell REPL & pipeline (ls, cat, cp), exec/ps/kill commands, hello & clock apps, plus bonus command history, Tab autocomplete, and shell script execution.",
+      "tools": [
+        "C",
+        "x86 Assembly",
+        "NASM",
+        "EXT2",
+        "QEMU",
+        "Operating Systems"
+      ],
+      "link_github": "https://github.com/mobyy17/OSjur",
+      "tanggal": "2026",
+      "media": [
+        {
+          "src": "assets/images/proyek/osjur-demo.gif",
+          "alt": "Rekaman sesi shell OSjur di QEMU: banner boot, help, memtest, args, sh demo.sh, dan bg",
+          "alt_en": "OSjur shell session recording in QEMU: boot banner, help, memtest, args, sh demo.sh, and bg"
+        },
+        {
+          "src": "assets/images/proyek/osjur-boot.gif",
+          "alt": "Layar boot OSjur dengan banner helm Sparta",
+          "alt_en": "OSjur boot screen featuring the Spartan helmet banner"
+        },
+        {
+          "src": "assets/images/proyek/osjur-scheduler.gif",
+          "alt": "Visualisasi round-robin scheduler pada timer PIT 1000 Hz",
+          "alt_en": "Round-robin scheduler visualization running on the 1000 Hz PIT timer"
+        }
+      ]
+    },
+    {
+      "judul": "Running Time Prediction (Householder QR)",
+      "judul_en": "Running Time Prediction (Householder QR)",
+      "deskripsi": "Prediksi waktu lari pribadi di rute Bandung dari data Strava memakai dua model least-squares (hukum pangkat Riegel & efek gradien tanjakan) dengan dekomposisi Householder QR yang ditulis dari nol di Python/NumPy. Pada uji out-of-sample 21,5 km (ITB Ganesha ke Jatinangor), prediksi 3:04:30 dibanding aktual 3:00:04 (error +2,5%), selisih 5.8e-12 terhadap numpy.linalg.lstsq, dan 13/13 test case lulus.",
+      "deskripsi_en": "Personal running-time prediction on Bandung routes from Strava data using two least-squares models (Riegel's power law & grade effect) solved with a Householder QR decomposition written from scratch in Python/NumPy. On an out-of-sample 21.5 km run (ITB Ganesha to Jatinangor), it predicted 3:04:30 vs 3:00:04 actual (+2.5% error), matched numpy.linalg.lstsq within 5.8e-12, and passed 13/13 test cases.",
+      "tools": [
+        "Python",
+        "NumPy",
+        "Linear Algebra",
+        "Householder QR",
+        "Least Squares",
+        "LaTeX"
+      ],
+      "link_github": "https://github.com/mobyy17/running-time-qr",
+      "tanggal": "2026",
+      "media": [
+        {
+          "src": "assets/images/proyek/rtqr-eval.webp",
+          "alt": "Output terminal evaluasi model pada lari 21,5 km dan uji ortogonalitas Householder QR",
+          "alt_en": "Terminal evaluation output on the 21.5 km run and Householder QR orthogonality checks"
+        },
+        {
+          "src": "assets/images/proyek/rtqr-riegel.webp",
+          "alt": "Grafik fit hukum pangkat Riegel (b = 1,188) terhadap best efforts 400 m sampai 10 km",
+          "alt_en": "Riegel power-law fit (b = 1.188) against 400 m to 10 km personal best efforts",
+          "fit": "contain"
+        },
+        {
+          "src": "assets/images/proyek/rtqr-grade.webp",
+          "alt": "Regresi efek kemiringan rute (8,47 s/km per 1% grade) dari 351 segmen lari",
+          "alt_en": "Grade effect regression (8.47 s/km per 1% grade) across 351 running segments",
+          "fit": "contain"
+        },
+        {
+          "src": "assets/images/proyek/rtqr-tests.webp",
+          "alt": "Hasil 13/13 test case aljabar linear dan prediksi rute Bandung",
+          "alt_en": "Results of 13/13 linear algebra and Bandung route prediction test cases"
+        }
+      ]
+    },
+    {
+      "judul": "Rusty Farm: Terminal Ecosystem Simulator",
+      "judul_en": "Rusty Farm: Terminal Ecosystem Simulator",
+      "deskripsi": "Permainan simulasi peternakan berbasis CLI yang dibangun murni dengan Rust 2021 std (0 dependency eksternal, 16 unit test lulus). Menerapkan OOP idiomatis di Rust lewat komposisi struct, trait-based polymorphism (Box<dyn Animal>), PRNG xorshift64 untuk peta acak 8×8, sistem inventory & ekonomi, serta zero-panic error handling.",
+      "deskripsi_en": "A CLI farm ecosystem simulator built purely with Rust 2021 std (0 external dependencies, 16 unit tests passing). Applies idiomatic OOP in Rust via struct composition, trait-based polymorphism (Box<dyn Animal>), an xorshift64 PRNG for randomized 8×8 maps, an inventory & economy loop, and zero-panic error handling.",
+      "tools": [
+        "Rust",
+        "CLI",
+        "OOP & Traits",
+        "Zero Dependencies"
+      ],
+      "link_github": "https://github.com/mobyy17/rusty_farm",
+      "tanggal": "2026"
+    },
+    {
+      "judul": "Portfolio Interaktif: Meniscus",
+      "judul_en": "Interactive Portfolio: Meniscus",
       "deskripsi": "Website portfolio multi-halaman ini: dock navigasi Meniscus berbasis fisika pegas yang bisa diseret, animasi dan efek scroll dengan Motion (Framer Motion), dua bahasa (ID/EN), mode tampilan mengikuti perangkat, form kontak yang langsung masuk inbox, serta arsitektur berlapis data → service → UI → halaman.",
       "deskripsi_en": "This multi-page portfolio site: a draggable, spring-physics Meniscus navigation dock, animations and scroll effects with Motion (Framer Motion), two languages (ID/EN), a display mode that follows the device, a contact form delivered straight to my inbox, and a layered data → service → UI → page architecture.",
       "tools": [
@@ -409,7 +496,16 @@
         "i18n",
         "Accessibility"
       ],
-      "tanggal": "2026"
+      "link_github": "https://github.com/mobyy17/portfolio-project",
+      "link_demo": "https://rafiif-web.vercel.app/",
+      "tanggal": "2026",
+      "media": [
+        {
+          "src": "assets/images/proyek/portfolio-meniscus.webp",
+          "alt": "Tampilan beranda Rafiif.portfolio dengan palet netral dan tumpukan foto interaktif",
+          "alt_en": "Rafiif.portfolio homepage with neutral graphite palette and interactive photo stack"
+        }
+      ]
     },
     {
       "judul": "Automated LinkedIn 'Zip' Puzzle Solver",

@@ -107,9 +107,30 @@ export function skillGroup(group, variant = "") {
 }
 
 /* ---------- proyek ---------- */
-export function projectCard(p) {
+export function projectCard(p, index = 0) {
+  const media = Array.isArray(p.media) ? p.media.filter(m => m && m.src) : [];
+  const first = media[0];
+  const mediaBlock = first
+    ? `<figure class="project__media" data-gallery="${index}">
+        <button class="project__shot${first.fit === "contain" ? " is-contain" : ""}" type="button" data-open-lightbox data-idx="0"
+                aria-label="${esc(t("proj.preview.open", { alt: first.alt || p.judul }))}">
+          <img src="${esc(first.src)}" alt="${esc(first.alt || p.judul)}" loading="lazy" decoding="async">
+        </button>
+        ${media.length > 1 ? `
+          <div class="project__thumbs" role="group" aria-label="${esc(p.judul)}">
+            ${media.map((m, i) => `
+              <button class="project__thumb${m.fit === "contain" ? " is-contain" : ""}" type="button"
+                      data-thumb="${i}" aria-pressed="${i === 0}"
+                      aria-label="${esc(t("proj.preview.pick", { n: i + 1, alt: m.alt || p.judul }))}">
+                <img src="${esc(m.src)}" alt="" loading="lazy" decoding="async">
+              </button>`).join("")}
+          </div>` : ""}
+      </figure>`
+    : "";
+
   return `
     <article class="card project" data-tilt="4">
+      ${mediaBlock}
       <div class="project__head">
         <h2 class="project__title">${esc(p.judul)}</h2>
         ${p.tanggal ? `<span class="pill pill--acc">${esc(p.tanggal)}</span>` : ""}

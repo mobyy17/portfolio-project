@@ -106,6 +106,11 @@ const STRINGS = {
   // proyek
   "proj.more.title": { id: "Proyek lainnya sedang dibangun", en: "More projects in progress" },
   "proj.more.desc": { id: "Repositori, eksperimen, dan tugas besar terbaru ada di GitHub.", en: "Latest repositories, experiments, and coursework are on GitHub." },
+  "proj.preview.open": { id: "Buka gambar ukuran penuh: {alt}", en: "Open full-size image: {alt}" },
+  "proj.preview.pick": { id: "Tampilkan cuplikan {n}: {alt}", en: "Show preview {n}: {alt}" },
+  "proj.lightbox.close": { id: "Tutup pratinjau", en: "Close preview" },
+  "proj.lightbox.prev": { id: "Gambar sebelumnya", en: "Previous image" },
+  "proj.lightbox.next": { id: "Gambar berikutnya", en: "Next image" },
 
   // kontak
   "contact.email": { id: "Email", en: "Email" },
