@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mobyy17.github.io/portfolio-project/sitemap.xml
